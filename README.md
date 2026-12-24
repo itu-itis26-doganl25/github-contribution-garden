@@ -5,10 +5,18 @@ Turn your GitHub contribution calendar into a little animated pixel-art garden. 
 ![Demo banner](docs/demo-banner-light.svg#gh-light-mode-only)
 ![Demo banner](docs/demo-banner-dark.svg#gh-dark-mode-only)
 
-![Demo contribution garden](docs/demo-garden-light.svg#gh-light-mode-only)
-![Demo contribution garden](docs/demo-garden-dark.svg#gh-dark-mode-only)
+## All four seasons
 
-*Illustrative demo with synthetic contribution data, not anyone's real activity.*
+Every season is available in both sunset and twilight. These demos use synthetic contribution data to illustrate the artwork; your profile will use your own GitHub contribution calendar.
+
+| Season | Sunset (light) | Twilight (dark) |
+| --- | --- | --- |
+| 🌸 Spring | ![Spring sunset](docs/demo-garden-spring-light.svg) | ![Spring twilight](docs/demo-garden-spring-dark.svg) |
+| ☀️ Summer | ![Summer sunset](docs/demo-garden-summer-light.svg) | ![Summer twilight](docs/demo-garden-summer-dark.svg) |
+| 🍂 Autumn | ![Autumn sunset](docs/demo-garden-autumn-light.svg) | ![Autumn twilight](docs/demo-garden-autumn-dark.svg) |
+| ❄️ Winter | ![Winter sunset](docs/demo-garden-winter-light.svg) | ![Winter twilight](docs/demo-garden-winter-dark.svg) |
+
+The previews above intentionally show both themes regardless of your GitHub appearance setting.
 
 ## Features
 
@@ -55,7 +63,39 @@ Open **Settings → Secrets and variables → Actions → Variables** in the rep
 | `GARDEN_TIMEZONE` | `Europe/Istanbul` | `UTC` |
 | `GARDEN_SEASON` | `autumn` | `auto` |
 
-Automatic seasons use Northern Hemisphere calendar months in the selected time zone. Use a fixed season (`spring`, `summer`, `autumn`, `winter`) if you prefer a particular look.
+### Choose automatic or fixed appearance
+
+Seasons and themes are independent. Select any combination:
+
+| Season preference | Theme preference | How |
+| --- | --- | --- |
+| Automatic | Follow GitHub appearance | Leave `GARDEN_SEASON=auto`; use both theme-specific images from `PROFILE.md`. |
+| Fixed | Follow GitHub appearance | Set `GARDEN_SEASON` to your favorite season; use both images. |
+| Automatic | Fixed sunset or twilight | Leave `GARDEN_SEASON=auto`; use just one matching SVG without a theme fragment. |
+| Fixed | Fixed sunset or twilight | Set `GARDEN_SEASON` to your favorite season and use just one matching SVG without a theme fragment. |
+
+Automatic seasons use Northern Hemisphere calendar months in the selected time zone. To lock the season, add or change the repository Actions variable `GARDEN_SEASON` to one of `spring`, `summer`, `autumn`, or `winter`. Run the workflow again to apply it.
+
+**Follow GitHub appearance (default):**
+
+```markdown
+![My garden](assets/garden-light.svg#gh-light-mode-only)
+![My garden](assets/garden-dark.svg#gh-dark-mode-only)
+```
+
+**Always show sunset:**
+
+```markdown
+![My garden](assets/garden-light.svg)
+```
+
+**Always show twilight:**
+
+```markdown
+![My garden](assets/garden-dark.svg)
+```
+
+For a matching fixed banner use `assets/banner-light.svg` or `assets/banner-dark.svg` without a theme fragment. Both variants are still refreshed daily, including when you choose to display just one. The fixed season applies to both variants.
 
 No personal access token is required for normal public contributions. The built-in workflow token has repository-limited write permissions for committing generated assets. If a repository's organization restricts token permissions, its owner may have to allow the workflow to write contents.
 
