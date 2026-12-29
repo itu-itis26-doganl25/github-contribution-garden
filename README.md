@@ -4,6 +4,8 @@ I wanted my GitHub profile to feel a little more like me.
 
 So I made a small pixel-art garden where contributions bloom into flowers, cats wander around, and the seasons change. Inspired by my love for cozy farming games.
 
+Built with Python, animated SVGs, and GitHub Actions.
+
 ## Seasons
 
 | Season | Sunset | Twilight |
@@ -17,44 +19,58 @@ So I made a small pixel-art garden where contributions bloom into flowers, cats 
 
 ## Make it yours
 
-1. Use this repository as a template, or copy `scripts/`, `tests/`, `assets/` and `.github/workflows/garden.yml` into your existing profile repository.
-2. Add the images from [PROFILE.md](PROFILE.md) to your profile README.
+1. If you don't have a GitHub profile repository, use this
+   repository as a template and create a public repository
+   with the same name as your GitHub username.
+   If you already have one, copy `scripts/`, `tests/`,
+   `assets/` and `.github/workflows/garden.yml` into it.
+2. Copy the image snippets from [PROFILE.md](PROFILE.md)
+   into your profile README.
 3. Open **Actions → Update Contribution Garden → Run workflow**.
+   Enable Actions if prompted.
 
-Your garden updates daily using GitHub Actions, with no extra dependencies or personal access token required for public contributions.
+Your garden grows automatically every day.
+No external dependencies or personal access token
+required for public contributions.
 
 ## Customize
 
-Set optional repository variables in **Settings → Secrets and variables → Actions**.
+Set optional repository variables in
+**Settings → Secrets and variables → Actions → Variables**.
 
-| Variable | Default |
-|---|---|
-| `GARDEN_USERNAME` | Repository owner |
-| `GARDEN_DISPLAY_NAME` | GitHub username |
-| `GARDEN_TAGLINE` | Empty |
-| `GARDEN_TIMEZONE` | UTC |
-| `GARDEN_SEASON` | `auto` |
+| Variable | Default | Purpose |
+| --- | --- | --- |
+| `GARDEN_USERNAME` | Repository owner | GitHub contributions to display |
+| `GARDEN_DISPLAY_NAME` | GitHub username | Banner name |
+| `GARDEN_TAGLINE` | Empty | Personal banner tagline |
+| `GARDEN_TIMEZONE` | UTC | Time zone |
+| `GARDEN_SEASON` | `auto` | Season selection |
 
-Choose `spring`, `summer`, `autumn` or `winter` to keep your favorite season.
+Choose `spring`, `summer`, `autumn` or `winter`
+to keep your favorite season.
 
-Want a fixed theme? Use `assets/garden-light.svg` for sunset or `assets/garden-dark.svg` for twilight, without theme fragments. Otherwise, the garden follows your GitHub appearance.
+The garden follows your GitHub appearance by default.
+For a fixed theme, use `assets/garden-light.svg` for
+sunset or `assets/garden-dark.svg` for twilight,
+without theme fragments.
 
 ### Private contributions (optional)
 
-To include private contributions in your garden:
+Want your private contributions to bloom too?
 
-1. Create a classic GitHub personal access token with only
-   the `read:user` scope.
-2. Add it to your repository's Actions secrets as
-   `GARDEN_READ_USER_TOKEN`.
+1. Create a classic personal access token with only the
+   `read:user` scope.
+2. Add it under **Settings → Secrets and variables →
+   Actions → Secrets** as `GARDEN_READ_USER_TOKEN`.
 3. Run the garden workflow.
 
-Only daily contribution counts are displayed.
-No private repository names or contents are exposed.
-Never commit your token to the repository.
+Only daily contribution counts are included in the
+generated images. Private repository names and contents
+are not displayed. Never commit your token to the repository.
 
 ## License
 
-MIT. Feel free to use it, make it yours, and share it.
+[MIT](LICENSE). Feel free to use it, make it yours,
+and share it.
 
 Happy growing! 🌱
