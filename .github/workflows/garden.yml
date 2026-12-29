@@ -6,7 +6,9 @@ on:
   workflow_dispatch:
   push:
     paths:
-      - "scripts/generate_garden.py"
+      - "scripts/**"
+      - "assets/scenes/**"
+      - "tests/**"
       - ".github/workflows/garden.yml"
 
 permissions:
@@ -35,6 +37,7 @@ jobs:
           GARDEN_TAGLINE: ${{ vars.GARDEN_TAGLINE }}
           GARDEN_TIMEZONE: ${{ vars.GARDEN_TIMEZONE }}
           GARDEN_SEASON: ${{ vars.GARDEN_SEASON }}
+          GARDEN_SCENE: ${{ vars.GARDEN_SCENE }}
         run: python3 scripts/generate_garden.py
       - name: Publish refreshed artwork
         env:

@@ -466,10 +466,15 @@ def main():
     parser.add_argument("--display-name", default=os.environ.get("GARDEN_DISPLAY_NAME",""))
     parser.add_argument("--tagline", default=os.environ.get("GARDEN_TAGLINE",""))
     parser.add_argument("--timezone", default=os.environ.get("GARDEN_TIMEZONE") or "UTC")
+    from indie_garden import SCENE_CHOICES, scene_for_theme, render_garden, render_banner as render_indie_banner
+    parser.add_argument("--scene", choices=SCENE_CHOICES, default=os.environ.get("GARDEN_SCENE") or "classic",
+                        help="Choose a classic seasonal or fixed indie landscape.")
     parser.add_argument("--season", choices=["auto", *SEASONS], default=os.environ.get("GARDEN_SEASON") or "auto")
     parser.add_argument("--preview", action="store_true", help="Generate a blank garden offline, without accessing GitHub.")
     parser.add_argument("--output", type=Path, default=ROOT / "assets")
     args = parser.parse_args()
+    if args.scene not in SCENE_CHOICES:
+        parser.error("Invalid GARDEN_SCENE; use classic, cottage, willow, or paired.")
     if args.season not in ["auto", *SEASONS]:
         parser.error("Invalid GARDEN_SEASON; use auto, spring, summer, autumn, or winter.")
     if not args.preview and not args.login:
@@ -483,10 +488,24 @@ def main():
     name = args.display_name or args.login or "Developer"
     calendar = preview_calendar() if args.preview else fetch(args.login)
     args.output.mkdir(parents=True, exist_ok=True)
+    seed = "preview"
+    if args.scene != "classic":
+        from zoneinfo import ZoneInfo
+        try:
+            seed = f"{args.login or 'preview'}:{dt.datetime.now(ZoneInfo(args.timezone)).date()}"
+        except Exception as exc:
+            parser.error(f"Cannot select timezone: {exc}. Use an IANA timezone, such as UTC or Europe/Istanbul.")
     for theme in THEMES:
-        (args.output / f"garden-{theme}.svg").write_text(render(calendar, theme, args.preview, season), encoding="utf-8")
-        (args.output / f"banner-{theme}.svg").write_text(render_banner(theme, season, name, args.tagline), encoding="utf-8")
-    print(f"Rendered {season} light and dark garden and banners.")
+        scene = scene_for_theme(args.scene, theme)
+        if scene == "classic":
+            garden_svg = render(calendar, theme, args.preview, season)
+            banner_svg = render_banner(theme, season, name, args.tagline)
+        else:
+            garden_svg = render_garden(calendar, scene, seed)
+            banner_svg = render_indie_banner(scene, name, args.tagline)
+        (args.output / f"garden-{theme}.svg").write_text(garden_svg, encoding="utf-8")
+        (args.output / f"banner-{theme}.svg").write_text(banner_svg, encoding="utf-8")
+    print(f"Rendered {args.scene} light and dark garden and banners.")
 
 if __name__ == "__main__":
     main()

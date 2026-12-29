@@ -2,11 +2,27 @@
 
 I wanted my GitHub profile to feel a little more like me.
 
-So I made a small pixel-art garden where contributions bloom into flowers, cats wander around, and the seasons change. Inspired by my love for cozy farming games.
+So I made a small pixel-art garden where contributions bloom into flowers, cats wander around, and you can choose between seasonal and indie landscapes. Inspired by my love for cozy farming games.
 
 Built with Python, animated SVGs, and GitHub Actions.
 
-## Seasons
+## Indie landscapes
+
+**Sunset Cottage** — `cottage`
+
+![Sunset Cottage banner](docs/demo-banner-cottage.svg)
+![Sunset Cottage garden](docs/demo-garden-cottage.svg)
+
+**Willow Meadow** — `willow`
+
+![Willow Meadow banner](docs/demo-banner-willow.svg)
+![Willow Meadow garden](docs/demo-garden-willow.svg)
+
+Both are fixed, season-independent landscapes with a matching banner,
+daily randomized cat movements and a tiny `by LD` signature.
+Choose `paired` for Willow Meadow in light mode and Sunset Cottage in dark mode.
+
+## Classic seasons
 
 | Season | Sunset | Twilight |
 |---|---|---|
@@ -44,15 +60,15 @@ Set optional repository variables in
 | `GARDEN_DISPLAY_NAME` | GitHub username | Banner name |
 | `GARDEN_TAGLINE` | Empty | Personal banner tagline |
 | `GARDEN_TIMEZONE` | UTC | Time zone |
-| `GARDEN_SEASON` | `auto` | Season selection |
+| `GARDEN_SCENE` | `classic` | `classic`, `cottage`, `willow`, or `paired` |
+| `GARDEN_SEASON` | `auto` | Season selection (classic only) |
 
-Choose `spring`, `summer`, `autumn` or `winter`
+With `classic`, choose `spring`, `summer`, `autumn` or `winter`
 to keep your favorite season.
 
-The garden follows your GitHub appearance by default.
-For a fixed theme, use `assets/garden-light.svg` for
-sunset or `assets/garden-dark.svg` for twilight,
-without theme fragments.
+The classic garden follows your GitHub appearance by default.
+The `cottage` and `willow` choices keep the same landscape in both
+appearance modes. Use `paired` to switch between them.
 
 ### Private contributions (optional)
 
