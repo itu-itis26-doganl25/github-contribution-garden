@@ -29,7 +29,7 @@ jobs:
         run: python3 -m unittest discover -s tests -v
       - name: Grow the garden
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GARDEN_READ_USER_TOKEN || secrets.GITHUB_TOKEN }}
           GARDEN_USERNAME: ${{ vars.GARDEN_USERNAME }}
           GARDEN_DISPLAY_NAME: ${{ vars.GARDEN_DISPLAY_NAME }}
           GARDEN_TAGLINE: ${{ vars.GARDEN_TAGLINE }}

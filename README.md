@@ -39,6 +39,20 @@ Choose `spring`, `summer`, `autumn` or `winter` to keep your favorite season.
 
 Want a fixed theme? Use `assets/garden-light.svg` for sunset or `assets/garden-dark.svg` for twilight, without theme fragments. Otherwise, the garden follows your GitHub appearance.
 
+### Private contributions (optional)
+
+To include private contributions in your garden:
+
+1. Create a classic GitHub personal access token with only
+   the `read:user` scope.
+2. Add it to your repository's Actions secrets as
+   `GARDEN_READ_USER_TOKEN`.
+3. Run the garden workflow.
+
+Only daily contribution counts are displayed.
+No private repository names or contents are exposed.
+Never commit your token to the repository.
+
 ## License
 
 MIT. Feel free to use it, make it yours, and share it.
